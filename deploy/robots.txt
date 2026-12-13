@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /?s=
+Disallow: /search/
+Disallow: /*?q=
+Disallow: /*&q=
+Clean-param: direction&type&form&q /programs/
+
+Sitemap: https://xn----dtbeec5cgmp7h.xn--p1ai/wp-sitemap.xml

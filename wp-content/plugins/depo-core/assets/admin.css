@@ -1,0 +1,8 @@
+.depo-media__preview img { max-width: 150px; height: auto; display: block; margin-bottom: 8px; border-radius: 6px; }
+.depo-media__preview a { display: inline-block; margin-bottom: 8px; }
+.depo-box th { width: 230px; }
+.depo-options .form-table th { width: 260px; }
+.depo-status { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; background: #eaf3fb; color: #003b8e; }
+.depo-status--new { background: #ff7a00; color: #fff; }
+.depo-status--done { background: #e6f4ea; color: #1e6b34; }
+.depo-status--spam { background: #eee; color: #777; }
