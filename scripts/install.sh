@@ -30,10 +30,11 @@ wp option update default_comment_status closed
 wp theme install hello-elementor || true
 wp plugin install elementor --activate || true
 wp theme activate depo-tver
-wp plugin activate depo-core depo-sveden
+wp plugin activate depo-core depo-sveden depo-cabinet
 wp plugin delete hello akismet >/dev/null 2>&1 || true
 
 wp depo seed
+wp depo cabinet-seed
 wp rewrite structure '/%postname%/' --hard
 wp rewrite flush --hard
 

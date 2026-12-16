@@ -118,6 +118,7 @@ while (have_posts()) :
                             <?php if ($form) : ?><li><?php echo depo_icon('users'); ?><span><?php echo esc_html($form); ?></span></li><?php endif; ?>
                         </ul>
                         <a class="btn btn--accent btn--block" href="#enroll">Записаться</a>
+                        <?php echo function_exists('depo_cab_program_cta') ? depo_cab_program_cta($id) : ''; ?>
                         <a class="btn btn--ghost btn--block" href="<?php echo esc_attr(depo_phone_href(depo_opt('phone'))); ?>"><?php echo depo_icon('phone') . esc_html(depo_opt('phone')); ?></a>
                     </div>
                 </aside>

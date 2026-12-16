@@ -38,6 +38,7 @@ services:
       - ./wp-content/themes/depo-tver:/var/www/html/wp-content/themes/depo-tver
       - ./wp-content/plugins/depo-core:/var/www/html/wp-content/plugins/depo-core
       - ./wp-content/plugins/depo-sveden:/var/www/html/wp-content/plugins/depo-sveden
+      - ./wp-content/plugins/depo-cabinet:/var/www/html/wp-content/plugins/depo-cabinet
 
   cli:
     image: wordpress:cli-php8.3
@@ -56,6 +57,7 @@ services:
       - ./wp-content/themes/depo-tver:/var/www/html/wp-content/themes/depo-tver
       - ./wp-content/plugins/depo-core:/var/www/html/wp-content/plugins/depo-core
       - ./wp-content/plugins/depo-sveden:/var/www/html/wp-content/plugins/depo-sveden
+      - ./wp-content/plugins/depo-cabinet:/var/www/html/wp-content/plugins/depo-cabinet
 
 volumes:
   db:

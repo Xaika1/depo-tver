@@ -38,6 +38,7 @@ function depo_render_form(string $type = 'consult', array $args = []): string
     $fields = $cfg['fields'];
     $uid = 'f' . wp_rand(1000, 99999);
     $selected_program = (int) ($args['program'] ?? 0);
+    $defaults = (array) apply_filters('depo_form_defaults', [], $type);
     $programs = in_array('program', $fields, true) ? get_posts(['post_type' => 'edu_program', 'numberposts' => 100, 'orderby' => 'title', 'order' => 'ASC', 'fields' => 'ids']) : [];
 
     ob_start();
@@ -54,18 +55,18 @@ function depo_render_form(string $type = 'consult', array $args = []): string
         <div class="depo-form__grid">
             <div class="field">
                 <label for="<?php echo $uid; ?>-name">Ваше имя <span class="req" aria-hidden="true">*</span></label>
-                <input id="<?php echo $uid; ?>-name" type="text" name="name" required minlength="2" maxlength="80" autocomplete="name">
+                <input id="<?php echo $uid; ?>-name" type="text" name="name" required minlength="2" maxlength="80" autocomplete="name" value="<?php echo esc_attr($defaults['name'] ?? ''); ?>">
                 <span class="field__error" role="alert"></span>
             </div>
             <div class="field">
                 <label for="<?php echo $uid; ?>-phone">Телефон <span class="req" aria-hidden="true">*</span></label>
-                <input id="<?php echo $uid; ?>-phone" type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" data-phone-mask>
+                <input id="<?php echo $uid; ?>-phone" type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" data-phone-mask value="<?php echo esc_attr($defaults['phone'] ?? ''); ?>">
                 <span class="field__error" role="alert"></span>
             </div>
             <?php if (in_array('email', $fields, true)) : ?>
                 <div class="field">
                     <label for="<?php echo $uid; ?>-email">Email <span class="opt">(необязательно)</span></label>
-                    <input id="<?php echo $uid; ?>-email" type="email" name="email" autocomplete="email" maxlength="120">
+                    <input id="<?php echo $uid; ?>-email" type="email" name="email" autocomplete="email" maxlength="120" value="<?php echo esc_attr($defaults['email'] ?? ''); ?>">
                     <span class="field__error" role="alert"></span>
                 </div>
             <?php endif; ?>
@@ -190,9 +191,10 @@ function depo_handle_form(): array
         'post_title' => sprintf('%s — %s', $type_title, $name),
     ]);
     if ($lead_id && !is_wp_error($lead_id)) {
-        foreach (['form_type' => $type, 'name' => $name, 'phone' => $phone, 'email' => $email, 'program' => $program, 'comment' => $comment, 'page_url' => $page_url, 'consent_at' => current_time('mysql'), 'lead_status' => 'new'] as $k => $v) {
+        foreach (['form_type' => $type, 'name' => $name, 'phone' => $phone, 'email' => $email, 'program' => $program, 'program_id' => $program ? $program_id : 0, 'comment' => $comment, 'page_url' => $page_url, 'consent_at' => current_time('mysql'), 'lead_status' => 'new'] as $k => $v) {
             update_post_meta($lead_id, $k, $v);
         }
+        do_action('depo_lead_created', (int) $lead_id, $type);
     }
 
     $to = depo_opt('notify_email', depo_opt('email', get_option('admin_email')));
@@ -227,7 +229,7 @@ function depo_handle_form(): array
     $message = $type === 'review'
         ? 'Спасибо за отзыв! Он появится на сайте после проверки.'
         : ($type === 'callback' ? 'Спасибо! Мы перезвоним вам в рабочее время.' : 'Спасибо! Заявка отправлена, специалист свяжется с вами.');
-    return ['ok' => true, 'message' => $message];
+    return ['ok' => true, 'message' => apply_filters('depo_form_success_message', $message, $type)];
 }
 
 function depo_ajax_form(): void

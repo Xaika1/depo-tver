@@ -47,6 +47,9 @@ if (function_exists('depo_is_demo') && depo_is_demo()) {
         <div class="header-actions">
             <button type="button" class="icon-btn" data-search-open aria-label="Поиск по сайту"><?php echo depo_icon('search'); ?></button>
             <button type="button" class="icon-btn icon-btn--a11y" data-a11y-toggle aria-controls="a11y-panel" aria-expanded="false" aria-label="Версия для слабовидящих"><?php echo depo_icon('eye'); ?><span class="icon-btn__text">Для слабовидящих</span></button>
+            <?php if (function_exists('depo_cab_header_link')) {
+                echo depo_cab_header_link();
+            } ?>
             <a class="icon-btn icon-btn--phone" href="<?php echo esc_attr(depo_phone_href($phone)); ?>" aria-label="Позвонить <?php echo esc_attr($phone); ?>"><?php echo depo_icon('phone'); ?></a>
             <button type="button" class="icon-btn icon-btn--burger" data-nav-toggle aria-controls="site-nav" aria-expanded="false" aria-label="Меню"><?php echo depo_icon('menu', 'i-open') . depo_icon('close', 'i-close'); ?></button>
         </div>
@@ -66,6 +69,9 @@ if (function_exists('depo_is_demo') && depo_is_demo()) {
             <div class="site-nav__mobile-extra">
                 <a class="btn btn--accent btn--block" href="<?php echo esc_attr(depo_phone_href($phone)); ?>"><?php echo depo_icon('phone') . esc_html($phone); ?></a>
                 <button type="button" class="btn btn--outline btn--block" data-modal-open="callback">Заказать звонок</button>
+                <?php if (function_exists('depo_cab_header_link')) {
+                    echo depo_cab_header_link('btn btn--ghost btn--block');
+                } ?>
                 <p class="site-nav__address"><?php echo depo_icon('pin') . esc_html(depo_opt('address_short')); ?></p>
             </div>
         </div>

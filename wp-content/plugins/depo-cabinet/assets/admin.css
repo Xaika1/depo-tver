@@ -1,0 +1,21 @@
+.cab-st { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #eef2f7; color: #475569; white-space: nowrap; }
+.cab-st--new, .cab-st--fnew { background: #fff1e5; color: #b35400; }
+.cab-st--review { background: #fff7d6; color: #8a6100; }
+.cab-st--accepted, .cab-st--studying { background: #e6f0ff; color: #0047b3; }
+.cab-st--completed, .cab-st--faccepted { background: #e7f6ec; color: #1e6b34; }
+.cab-st--rejected, .cab-st--frejected { background: #fdecea; color: #b42318; }
+.depo-cab-admin .cab-search { margin: 12px 0; display: flex; gap: 8px; align-items: center; }
+.depo-cab-admin .cab-search input[type=search] { min-width: 280px; }
+.depo-cab-admin .cab-total { color: #646970; margin-left: 8px; }
+.depo-cab-admin .cab-table td { vertical-align: top; }
+.depo-cab-admin .cab-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.depo-cab-admin .postbox { margin-top: 20px; }
+.depo-cab-admin .postbox h2 { margin: 0 0 12px; padding: 0; font-size: 16px; }
+.depo-cab-admin .cab-props th { text-align: left; padding: 4px 16px 4px 0; color: #646970; font-weight: 400; }
+.depo-cab-admin .cab-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.depo-cab-admin .cab-item { border-top: 1px solid #f0f0f1; padding: 10px 0; }
+.cab-inline-form { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0; }
+.cab-history { margin: 0; }
+.cab-history li { margin-bottom: 8px; }
+.cab-checklist { display: grid; gap: 6px; }
+@media (max-width: 960px) { .depo-cab-admin .cab-cards { grid-template-columns: 1fr; } }

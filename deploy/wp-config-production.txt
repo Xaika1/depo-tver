@@ -4,5 +4,6 @@ define('DISALLOW_FILE_EDIT', true);
 define('FORCE_SSL_ADMIN', true);
 define('WP_POST_REVISIONS', 10);
 define('WP_DEBUG', false);
+define('DEPO_PRIVATE_DIR', dirname(__DIR__) . '/depo-private');
 define('WP_HOME', 'https://xn----dtbeec5cgmp7h.xn--p1ai');
 define('WP_SITEURL', 'https://xn----dtbeec5cgmp7h.xn--p1ai');

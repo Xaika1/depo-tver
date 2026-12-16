@@ -536,7 +536,7 @@ html.a11y .demo-bar { background: var(--a11y-bg); color: var(--a11y-fg); }
     :root { --gutter: 20px; }
     .section { padding: 56px 0; }
     .icon-btn--burger, .icon-btn--phone { display: inline-flex; }
-    .icon-btn--a11y .icon-btn__text { display: none; }
+    .icon-btn--a11y .icon-btn__text, .icon-btn--cabinet .icon-btn__text { display: none; }
     .header-contacts { display: none; }
     .header-actions { margin-left: auto; }
     .brand__tagline { font-size: 12px; }

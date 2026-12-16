@@ -128,6 +128,12 @@ function depo_breadcrumbs(): void
         if ($section) {
             $items[] = [depo_sveden_title(), ''];
         }
+    } elseif (function_exists('depo_is_cabinet') && depo_is_cabinet()) {
+        $section = depo_cab_current();
+        $items[] = ['Личный кабинет', $section !== '' && is_user_logged_in() ? depo_cab_url() : ''];
+        if ($section !== '' && is_user_logged_in()) {
+            $items[] = [depo_cab_title(), ''];
+        }
     } elseif (is_singular('edu_program')) {
         $items[] = ['Обучение', get_post_type_archive_link('edu_program')];
         $terms = get_the_terms(get_the_ID(), 'program_direction');
